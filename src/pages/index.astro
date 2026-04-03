@@ -18,7 +18,7 @@ const countries = await getCountries();
 	<body class="min-h-screen bg-background text-foreground">
 		<div class="mx-auto max-w-4xl p-8">
 			<h1 class="mb-6 text-3xl font-bold">Countries ({countries.length})</h1>
-			<CountriesTable countries={countries} />
+			<CountriesTable countries={countries} client:load />
 		</div>
 	</body>
 </html>
