@@ -64,7 +64,11 @@ export function CountriesTable({ countries }: Props) {
         <TableBody>
           {filtered.map((c) => (
             <TableRow key={c.id}>
-              <TableCell className="font-medium">{c.name}</TableCell>
+              <TableCell className="font-medium">
+                <a href={`/countries/${c.id}`} className="hover:underline">
+                  {c.name}
+                </a>
+              </TableCell>
               <TableCell>{c.region}</TableCell>
             </TableRow>
           ))}

@@ -1,0 +1,53 @@
+---
+import '../../styles/global.css';
+import { getCountries } from '../../data/countries';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
+import { Badge } from '../../components/ui/badge';
+
+export async function getStaticPaths() {
+  const countries = await getCountries();
+  return countries.map((c) => ({
+    params: { id: String(c.id) },
+    props: { country: c },
+  }));
+}
+
+const { country } = Astro.props;
+---
+
+<html lang="ja">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{country.name} - Countries</title>
+	</head>
+	<body class="min-h-screen bg-background text-foreground">
+		<div class="mx-auto max-w-2xl p-8">
+			<a href="/" class="text-sm text-muted-foreground hover:underline">&larr; 一覧に戻る</a>
+
+			<Card className="mt-4">
+				<CardHeader>
+					<CardTitle className="text-2xl flex items-center gap-3">
+						{country.name}
+						<Badge variant="secondary">{country.region}</Badge>
+					</CardTitle>
+				</CardHeader>
+				<CardContent>
+					<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
+						<dt class="font-medium text-muted-foreground">首都</dt>
+						<dd>{country.capital}</dd>
+						<dt class="font-medium text-muted-foreground">人口</dt>
+						<dd>{country.population.toLocaleString()} 人</dd>
+						<dt class="font-medium text-muted-foreground">地域</dt>
+						<dd>{country.region}</dd>
+						<dt class="font-medium text-muted-foreground">通貨</dt>
+						<dd>{country.currency}</dd>
+					</dl>
+				</CardContent>
+			</Card>
+		</div>
+	</body>
+</html>
