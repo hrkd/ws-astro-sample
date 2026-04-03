@@ -1,5 +1,8 @@
 ---
+import '../styles/global.css';
 import { getCountries } from '../data/countries';
+import { CountriesTable } from '../components/CountriesTable';
+
 const countries = await getCountries();
 ---
 
@@ -11,60 +14,11 @@ const countries = await getCountries();
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Countries</title>
-		<style>
-			body {
-				font-family: system-ui, sans-serif;
-				max-width: 960px;
-				margin: 0 auto;
-				padding: 2rem;
-			}
-			table {
-				width: 100%;
-				border-collapse: collapse;
-			}
-			th, td {
-				border: 1px solid #ddd;
-				padding: 0.5rem 0.75rem;
-				text-align: left;
-			}
-			th {
-				background: #f5f5f5;
-				position: sticky;
-				top: 0;
-			}
-			td.num {
-				text-align: right;
-			}
-			tr:hover {
-				background: #f9f9f9;
-			}
-		</style>
 	</head>
-	<body>
-		<h1>Countries ({countries.length})</h1>
-		<table>
-			<thead>
-				<tr>
-					<th>ID</th>
-					<th>国名</th>
-					<th>首都</th>
-					<th>人口</th>
-					<th>地域</th>
-					<th>通貨</th>
-				</tr>
-			</thead>
-			<tbody>
-				{countries.map((c) => (
-					<tr>
-						<td class="num">{c.id}</td>
-						<td>{c.name}</td>
-						<td>{c.capital}</td>
-						<td class="num">{c.population.toLocaleString()}</td>
-						<td>{c.region}</td>
-						<td>{c.currency}</td>
-					</tr>
-				))}
-			</tbody>
-		</table>
+	<body class="min-h-screen bg-background text-foreground">
+		<div class="mx-auto max-w-4xl p-8">
+			<h1 class="mb-6 text-3xl font-bold">Countries ({countries.length})</h1>
+			<CountriesTable countries={countries} />
+		</div>
 	</body>
 </html>
